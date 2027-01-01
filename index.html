@@ -44,7 +44,9 @@
       "image": [
         { "@id": "https://cirkitree.xyz/#img-globe" },
         { "@id": "https://cirkitree.xyz/#img-flashlight" },
-        { "@id": "https://cirkitree.xyz/#img-entry" }
+        { "@id": "https://cirkitree.xyz/#img-entry" },
+        { "@id": "https://cirkitree.xyz/#img-portrait" },
+        { "@id": "https://cirkitree.xyz/#img-velvet-risograph" }
       ]
     },
     {
@@ -64,6 +66,7 @@
         "addressRegion": "OH",
         "addressCountry": "US"
       },
+      "image": { "@id": "https://cirkitree.xyz/#img-portrait" },
       "worksFor": { "@id": "https://rmk.systems/#org" },
       "knowsAbout": [
         { "@type": "Thing", "name": "User experience design", "sameAs": "https://en.wikipedia.org/wiki/User_experience_design" },
@@ -125,6 +128,27 @@
       "creator": { "@id": "https://rmk.systems/#bonnie-remeika" },
       "creditText": "Bonnie Caroline Remeika",
       "copyrightNotice": "© 2026 Bonnie Caroline Remeika"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://cirkitree.xyz/#img-portrait",
+      "contentUrl": "https://cirkitree.xyz/images/bonnie-remeika-portrait.jpg",
+      "width": 480,
+      "height": 480,
+      "caption": "Bonnie Caroline Remeika",
+      "creditText": "Bonnie Caroline Remeika",
+      "copyrightNotice": "© 2026 Bonnie Caroline Remeika"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://cirkitree.xyz/#img-velvet-risograph",
+      "contentUrl": "https://cirkitree.xyz/images/bonnie-remeika-velvet-risograph.jpg",
+      "width": 1440,
+      "height": 765,
+      "caption": "Velvet Risograph: a poster and a zine spread set in the theme",
+      "creator": { "@id": "https://rmk.systems/#bonnie-remeika" },
+      "creditText": "Bonnie Caroline Remeika",
+      "copyrightNotice": "© 2026 Bonnie Remeika. All rights reserved. No training."
     }
   ]
 }
@@ -153,6 +177,8 @@
   }
   a { color: var(--link); text-decoration: none; }
   a:hover { text-decoration: underline; }
+  /* links inside running text are underlined, not told apart by color alone */
+  p.intro a, article p:not(.links) a, main > p a { text-decoration: underline; text-underline-offset: 3px; }
 
   header { display: flex; gap: 24px; align-items: flex-start; margin-bottom: 36px; flex-wrap: wrap; }
   img.logo { height: 80px; width: auto; display: block; }
@@ -171,6 +197,8 @@
     border: 1px solid var(--rule); border-radius: 4px;
   }
   figure.portrait figcaption { margin-top: 8px; font-size: 0.72rem; color: var(--dim); }
+
+  p.statement { margin: 0 0 20px; color: #e8eef4; font-size: 1.05rem; line-height: 1.5; }
 
   p.intro {
     color: var(--dim); border-left: 2px solid var(--accent);
@@ -228,6 +256,14 @@
   </div>
 </header>
 
+<main>
+
+<figure class="portrait">
+  <img src="/images/bonnie-remeika-portrait.jpg" width="480" height="480"
+    alt="Portrait of Bonnie Caroline Remeika: wavy, shoulder-length blonde hair with darker roots, black rectangular glasses, pink lipstick and a soft smile, in a black V-neck top against a blurred teal background.">
+</figure>
+
+<p class="statement">I design systems that scale—and build the interfaces that bring them to life.</p>
 
 <p class="intro">
   Bonnie Caroline Remeika is a creative technologist and UX/UI designer in Ravenna, Ohio, with
@@ -253,14 +289,13 @@
     <li><a href="#cross-pix">Cross Pix</a></li>
     <li><a href="#bunny-anarchy">Bunny Anarchy</a></li>
     <li><a href="#products">Products</a></li>
+    <li><a href="#themes">Themes</a></li>
     <li><a href="#tools-and-play">Tools, books and play</a></li>
     <li><a href="#kinedic">Kinedic</a></li>
     <li><a href="#history">Practice history</a></li>
     <li><a href="#contact">Contact</a></li>
   </ol>
 </nav>
-
-<main>
 
   <h2 id="ghost-crown">Ghost Crown</h2>
   <p class="division">Archaeogenomics platform, fiction, and sonic system. RMK Systems.</p>
@@ -443,17 +478,6 @@
     <p class="links"><a href="https://rmk.systems/#bare-metal">Case study</a> <a href="https://otherly.shop/collections/the-bare-metal-series">Shop the collection</a> <a href="https://rmk.systems/walls/">For interiors</a></p>
   </article>
 
-  <article id="flyli">
-    <h3>Flyli</h3>
-    <p class="meta">Website theme · design system, WebGL light, WCAG 2.2 AA · running on rmk.systems, not on sale yet</p>
-    <p>
-      A website theme that runs on light: dark steel, hard light and square corners. Every part reads
-      from one short set of names, so swapping them gives the page a new light source, from amber to
-      full daylight.
-    </p>
-    <p class="links"><a href="https://rmk.systems/#flyli">Case study and live demo</a></p>
-  </article>
-
   <article id="bounce-cal">
     <h3>Bounce Cal</h3>
     <p class="meta">Private, in daily use · Next.js, plan stored on the device</p>
@@ -483,6 +507,43 @@
       Two-layer model: a permanent profile plus swappable Worlds. Vaporizing fingerprint as the
       identity sigil, light 60s-mod palette.
     </p>
+  </article>
+
+
+  <h2 id="themes">Themes</h2>
+  <p class="division">Style guides for print and screen, sold in numbered editions, like prints. RMK Systems.</p>
+
+  <article id="flyli">
+    <h3>Flyli</h3>
+    <p class="meta">Website theme · design system, WebGL light, WCAG 2.2 AA · running on rmk.systems · numbered editions, not on sale yet</p>
+    <p>
+      A website theme that runs on light: dark steel, hard light and square corners. Every part reads
+      from one short set of names, so swapping them gives the page a new light source, from amber to
+      full daylight.
+    </p>
+    <p class="links"><a href="https://rmk.systems/#flyli">Case study and live demo</a></p>
+  </article>
+
+  <article id="velvet-risograph">
+    <h3>Velvet Risograph</h3>
+    <p class="meta">Print and screen theme · CSS tokens, halftone, grain, print CSS, WCAG AA contrast · live demo · numbered editions, not on sale yet</p>
+    <figure class="shot">
+      <img src="/images/bonnie-remeika-velvet-risograph.jpg" width="1440" height="765" loading="lazy"
+        alt="Velvet Risograph by Bonnie Caroline Remeika: a poster reading HEAVY BLACK INK HOLDS NEON TOGETHER in black on a magenta plate, with a yellow halftone disc and cyan, magenta and yellow swatches, beside a two-page zine spread, one page yellow on black and one black on cyan.">
+      <figcaption>The poster and the zine spread from the demo. Both print on a home printer.</figcaption>
+    </figure>
+    <p>
+      A print and screen theme built on one rule: heavy black ink holds neon together. Anchor black
+      (#0B0A0D) is a structural keyplate, like lead came in stained glass, so cyan (#18D2F5), magenta
+      (#F25CA2) and yellow (#F7E34C) stay sharp and readable. Text on a neon plate is always black,
+      and two neon plates never touch without black between them.
+    </p>
+    <p>
+      Flat fills instead of gradients, halftone texture, an optional 1.5 px registration offset, and
+      a monochrome grain pass dialed back over black so the ink reads velvety. Set in Space Mono.
+      © 2026 Bonnie Remeika. All rights reserved. No training.
+    </p>
+    <p class="links"><a href="https://rmk.systems/#velvet-risograph">Case study</a> <a href="https://rmk.systems/demos/velvet-risograph.html">The poster and zine demo</a></p>
   </article>
 
 
@@ -578,16 +639,21 @@
     <li>Identity systems, typography, art direction, illustration and character design</li>
     <li>Blender, After Effects, canvas/WebGL animation, generative video pipelines</li>
     <li>Original composition, sound design, spatial audio implementation</li>
-    <li>React, Next.js, TypeScript, Tailwind, Supabase, WCAG accessibility</li>
-    <li>Design system governance, generative AI workflow design</li>
+    <li>React, TypeScript, Next.js, Three.js / React Three Fiber, WebGL, deck.gl, Supabase, Node.js</li>
+    <li>Shopify OS 2.0 themes, plain CSS design tokens, GA4, WCAG 2.2 AA</li>
+    <li>Design system governance, generative AI workflow design (Claude Code, Gemini)</li>
   </ul>
 
 
   <h2 id="contact">Contact</h2>
   <p>
+    Open to new roles: remote, hybrid or on-site, and open to relocating for the right role.
+  </p>
+  <p>
     Portfolio: <a href="https://rmk.systems">rmk.systems</a><br>
     Email: <a href="mailto:bonnie@rmk.systems">bonnie@rmk.systems</a><br>
     Résumé: <a href="/bonnie-remeika-resume.pdf">PDF</a><br>
+    Mini portfolio: <a href="https://rmk.systems/bonnie-remeika-portfolio.pdf">PDF</a><br>
     LinkedIn: <a href="https://www.linkedin.com/in/rmksystems">linkedin.com/in/rmksystems</a><br>
     GitHub: <a href="https://github.com/bonnieDev">github.com/bonnieDev</a>
   </p>
@@ -595,7 +661,7 @@
 </main>
 
 <footer>
-  <p>Bonnie Caroline Remeika · RMK Systems · Ravenna, Ohio · Last updated <time datetime="2026-12-29">December 2026</time></p>
+  <p>Bonnie Caroline Remeika · RMK Systems · Ravenna, Ohio · Last updated <time datetime="2027-01-01">January 2027</time></p>
 </footer>
 
 </body>
