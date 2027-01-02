@@ -237,6 +237,19 @@
   ul.plain { padding-left: 20px; margin: 0 0 14px; }
   ul.plain li { margin: 3px 0; }
 
+  table.honest { width: 100%; border-collapse: collapse; margin: 0 0 14px; }
+  table.honest th, table.honest td { text-align: left; vertical-align: top; padding: 8px 14px 8px 0; border-top: 1px solid var(--rule); }
+  table.honest thead th { border-top: 0; color: var(--dim); font-weight: normal; }
+  table.honest tbody th { width: 22%; }
+  .honest-label { display: none; }
+  @media (max-width: 640px) {
+    table.honest thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    table.honest tbody, table.honest tr, table.honest th, table.honest td { display: block; width: auto; }
+    table.honest tr { padding: 10px 0; border-top: 1px solid var(--rule); }
+    table.honest tbody th, table.honest td { width: auto; padding: 0; border-top: 0; }
+    table.honest td { margin-top: 6px; }
+    .honest-label { display: block; color: var(--dim); }
+  }
   dl.history { margin: 0; }
   dl.history dt { font-weight: 700; color: #e8eef4; margin-top: 18px; font-size: 0.95rem; }
   dl.history dd { margin: 2px 0 0; color: var(--fg); font-size: 0.9rem; }
@@ -643,6 +656,41 @@
     <li>Decide what a system should refuse to conclude, and build the mechanism that makes refusal structural.</li>
     <li>Separate what’s original and claimable from prior art.</li>
   </ul>
+
+  <h3 id="honest-middle">The honest middle</h3>
+  <p id="honest-intro">Each of these is what I can do, then where it stops.</p>
+  <table class="honest" role="table" aria-labelledby="honest-middle" aria-describedby="honest-intro">
+    <thead role="rowgroup">
+      <tr role="row"><th role="columnheader" scope="col">Area</th><th role="columnheader" scope="col">What I can do</th><th role="columnheader" scope="col">Where it stops</th></tr>
+    </thead>
+    <tbody role="rowgroup">
+      <tr role="row">
+        <th role="rowheader" scope="row">Probabilistic modeling</th>
+        <td role="cell"><span class="honest-label" aria-hidden="true">What I can do: </span>Specify an update rule, choose a scoring approach, and tell when the output looks wrong.</td>
+        <td role="cell"><span class="honest-label" aria-hidden="true">Where it stops: </span>Deriving a novel estimator, or defending the choice to a statistician.</td>
+      </tr>
+      <tr role="row">
+        <th role="rowheader" scope="row">Machine learning</th>
+        <td role="cell"><span class="honest-label" aria-hidden="true">What I can do: </span>Completed coursework. I can read and reason about a tabular pipeline: imputation, nearest-neighbor methods, basic evaluation.</td>
+        <td role="cell"><span class="honest-label" aria-hidden="true">Where it stops: </span>I haven’t trained and shipped a model on a real project, and I wouldn’t own model selection or evaluation yet.</td>
+      </tr>
+      <tr role="row">
+        <th role="rowheader" scope="row">Implementation</th>
+        <td role="cell"><span class="honest-label" aria-hidden="true">What I can do: </span>Direct an agent to build to spec, and verify it against tests I wrote.</td>
+        <td role="cell"><span class="honest-label" aria-hidden="true">Where it stops: </span>Hand-writing a complex engine at speed without an agent.</td>
+      </tr>
+      <tr role="row">
+        <th role="rowheader" scope="row">Front-end engineering</th>
+        <td role="cell"><span class="honest-label" aria-hidden="true">What I can do: </span>Build and ship working interfaces.</td>
+        <td role="cell"><span class="honest-label" aria-hidden="true">Where it stops: </span>On a large codebase, I’m best as the designer who builds beside engineers, not in place of them.</td>
+      </tr>
+      <tr role="row">
+        <th role="rowheader" scope="row">Scale and performance</th>
+        <td role="cell"><span class="honest-label" aria-hidden="true">What I can do: </span>Reason about where a design would strain.</td>
+        <td role="cell"><span class="honest-label" aria-hidden="true">Where it stops: </span>No production experience operating this class of system at volume.</td>
+      </tr>
+    </tbody>
+  </table>
 
   <h3>Capabilities</h3>
   <ul class="plain">
